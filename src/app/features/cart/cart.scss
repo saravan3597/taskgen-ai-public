@@ -1,0 +1,74 @@
+/* Dialog Size */
+.cart-dialog {
+  width: 40rem !important;
+  max-width: 95%; /* Responsive fallback */
+}
+
+/* Description Text */
+.dialog-description {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--text-color-secondary);
+}
+
+/* Accordion Wrapper */
+.accordion-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+/* Task Header */
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Delete Icon */
+.delete-icon {
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--red-500);
+
+  &:hover {
+    color: var(--red-600);
+  }
+}
+
+/* Task Title */
+.task-title {
+  font-weight: 500;
+}
+
+/* Task Description */
+.task-description {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.task-list {
+  padding-left: 1.2rem;
+
+  li {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+}
+
+/* Footer Buttons */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  width: 100%;
+}
+
+.loading-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
