@@ -1,0 +1,116 @@
+<div class="home-container">
+  @if(fetchingUserData()){
+  <p-progress-spinner ariaLabel="loading" />
+  } @else {
+  <!-- Prompt Input -->
+  <p-floatlabel variant="on" class="prompt-input">
+    <textarea
+      #goalInput
+      pTextarea
+      id="goal"
+      [(ngModel)]="promptText"
+      (ngModelChange)="onPromptChange($event)"
+      rows="10"
+      cols="30"
+      class="prompt-textarea"
+      fluid
+      (keydown.enter)="getResponseFromGPT($event)"
+    ></textarea>
+    <label for="goal">{{ promptInputLabel() }}</label>
+    <small class="text-color-secondary mt-1">
+      Describe your goal, then click <b>Generate</b> or press <b>⏎ Enter</b> to begin.
+    </small>
+  </p-floatlabel>
+
+  <!-- Generate Button -->
+  <div class="generate-btn-wrapper">
+    <p-button
+      (click)="getResponseFromGPT($event)"
+      [loading]="isLoading()"
+      [disabled]="isLoading() || !promptText()"
+      styleClass="p-button-primary w-full transition duration-300 transform hover:scale-[1.02]"
+    >
+      @if (isLoading()) {
+      <span class="loading-label">Thinking...</span>
+      } @else {
+      <span>Generate</span>
+      }
+    </p-button>
+  </div>
+
+  <!-- Task Section -->
+  @if (!isLoading()) {
+  <div class="tasks-container">
+    <!-- Cart Icon -->
+    @if (tasks().length || tasksInCart().length) {
+    <div class="cart-wrapper">
+      <span class="cart-container" (click)="cartClicked()">
+        <i class="pi pi-shopping-cart cart-icon"></i>
+        <p-badge class="cart-badge" [value]="tasksInCart().length || 0" badgeSize="small"></p-badge>
+      </span>
+    </div>
+    }
+
+    <!-- Task List -->
+    @if (tasks().length) { @for (task of tasks(); track task.taskNumber; let i = $index) {
+    <div class="task-item">
+      <p-card>
+        <ng-template #title>{{ task.summary }}</ng-template>
+
+        <ul class="task-list">
+          @for (item of formatDescription(task.description); track $index) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+
+        <ng-template #footer>
+          <div class="task-actions">
+            <p-button
+              label="Delete"
+              severity="secondary"
+              [outlined]="true"
+              styleClass="action-btn-full"
+              (onClick)="deleteTask($event, task)"
+            ></p-button>
+
+            <p-button
+              label="Add"
+              styleClass="action-btn-full"
+              (onClick)="addToCart(task)"
+            ></p-button>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+    } } @else {
+    <!-- No tasks -->
+    <div class="empty-message">
+      <p-message>
+        No tasks available.
+        {{
+          tasksInCart().length
+            ? 'Everything is already added to cart.'
+            : 'Try generating tasks using the Task generator.'
+        }}
+      </p-message>
+    </div>
+    }
+  </div>
+
+  } @else {
+  <!-- Loading State -->
+  <div class="loading-state">
+    <p-message>Hang tight, your tasks are on the way!</p-message>
+  </div>
+  } }
+</div>
+
+<!-- Global Components -->
+<p-toast></p-toast>
+<p-confirmdialog></p-confirmdialog>
+
+<app-cart
+  [tasksList]="tasksInCart()"
+  (taskUpdated)="cartTasksUpdated($event)"
+  #cartComponentRef
+></app-cart>

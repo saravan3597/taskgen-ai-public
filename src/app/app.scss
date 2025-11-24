@@ -1,0 +1,26 @@
+.app-wrapper {
+  width: 100%; // default: mobile takes full width
+  padding: 10px 20px;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    width: 70%; // desktop/tablet width
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.reset-icon-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}

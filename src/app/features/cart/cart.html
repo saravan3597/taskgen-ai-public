@@ -1,0 +1,60 @@
+<p-dialog
+  header="Review Your Tasks"
+  [modal]="true"
+  [(visible)]="visible"
+  styleClass="cart-dialog"
+  [style]="{ width: '600px' }"
+  [breakpoints]="{ '960px': '50vw', '640px': '90vw' }"
+>
+  <span class="dialog-description">
+    Make sure everything looks good before creating your tickets.
+  </span>
+
+  <div class="accordion-wrapper">
+    <p-accordion value="0">
+      @for (task of tasksList; track task.taskNumber) {
+      <p-accordion-panel [value]="task.taskNumber">
+        <p-accordion-header>
+          <div class="task-header">
+            <i class="pi pi-trash delete-icon" (click)="deleteTask($event, task)"></i>
+            <span class="task-title">{{ task.summary }}</span>
+          </div>
+        </p-accordion-header>
+
+        <p-accordion-content>
+          <ul class="task-list">
+            @for (item of formatDescription(task.description); track $index) {
+            <li>{{ item }}</li>
+            }
+          </ul>
+        </p-accordion-content>
+      </p-accordion-panel>
+      }
+    </p-accordion>
+  </div>
+
+  <div class="dialog-actions">
+    <p-button
+      label="Close"
+      severity="secondary"
+      (click)="visible = false"
+      styleClass="action-btn"
+    ></p-button>
+
+    <p-button
+      (click)="createTickets()"
+      [loading]="isLoading()"
+      [disabled]="isLoading()"
+      styleClass="p-button-primary action-btn"
+    >
+      @if (isLoading()) {
+      <span class="loading-text">Creating...</span>
+      } @else {
+      <span>Create tickets</span>
+      }
+    </p-button>
+  </div>
+</p-dialog>
+
+<p-toast></p-toast>
+<p-confirmdialog></p-confirmdialog>

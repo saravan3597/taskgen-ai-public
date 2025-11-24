@@ -1,0 +1,159 @@
+<div class="authentication-container">
+  <div class="flex justify-content-center mt-4">
+    <p-card class="w-30rem">
+      <ng-template pTemplate="title">Connect Your Accounts</ng-template>
+      <ng-template pTemplate="subtitle">
+        Enter your Jira and GPT tokens to get started
+      </ng-template>
+
+      <p-message severity="warn">
+        Your tokens are encrypted locally in your browser using a passphrase you provide. They are
+        never sent to our servers. You can clear them anytime.
+      </p-message>
+
+      <form [formGroup]="authenticationForm" class="mt-4 mb-3 flex flex-column gap-4">
+        <!-- Jira Domain -->
+        <div class="flex flex-column w-full">
+          <p-floatlabel variant="on" class="w-full">
+            <input
+              pInputText
+              id="jira_domain"
+              formControlName="jiraDomain"
+              class="w-full"
+              autocomplete="off"
+              [invalid]="(formControls.jiraDomain.touched) && (formControls.jiraDomain.errors?.['required'] || formControls.jiraDomain.errors?.['pattern'])"
+            />
+            <label for="jira_domain">Jira Domain</label>
+          </p-floatlabel>
+
+          @if (formControls.jiraDomain.touched && formControls.jiraDomain.invalid) {
+          <p-message severity="error" size="small" variant="simple">
+            @if (formControls.jiraDomain.errors?.['required']) { Required } @if
+            (formControls.jiraDomain.errors?.['pattern']) { Domain must end with atlassian.net }
+          </p-message>
+          }
+
+          <small class="text-color-secondary mt-1"> Example: yourteam.atlassian.net </small>
+        </div>
+
+        <!-- Jira Email -->
+        <div class="flex flex-column w-full">
+          <p-floatlabel variant="on" class="w-full">
+            <input
+              pInputText
+              id="jira_email"
+              formControlName="jiraEmail"
+              type="password"
+              class="w-full"
+              autocomplete="off"
+              [invalid]="(formControls.jiraEmail.touched) && (formControls.jiraEmail.errors?.['required'] || formControls.jiraEmail.errors?.['email'])"
+            />
+            <label for="jira_email">Jira Email</label>
+          </p-floatlabel>
+
+          @if (formControls.jiraEmail.touched && formControls.jiraEmail.invalid) {
+          <p-message severity="error" size="small" variant="simple">
+            @if (formControls.jiraEmail.errors?.['required']) { Required } @if
+            (formControls.jiraEmail.errors?.['email']) { Invalid email }
+          </p-message>
+          }
+
+          <small class="text-color-secondary mt-1">
+            Enter your Jira login email (e.g., you@example.com)
+          </small>
+        </div>
+
+        <!-- Jira Token -->
+        <div class="flex flex-column w-full">
+          <p-floatlabel variant="on" class="w-full">
+            <input
+              pInputText
+              id="jira_token"
+              formControlName="jiraToken"
+              type="password"
+              class="w-full"
+              autocomplete="off"
+              [invalid]="(formControls.jiraToken.touched) && (formControls.jiraToken.errors?.['required'] || formControls.jiraToken.errors?.['minlength'])"
+            />
+            <label for="jira_token">Jira API Token</label>
+          </p-floatlabel>
+
+          @if (formControls.jiraToken.touched && formControls.jiraToken.invalid) {
+          <p-message severity="error" size="small" variant="simple">
+            @if (formControls.jiraToken.errors?.['required']) { Required } @if
+            (formControls.jiraToken.errors?.['minlength']) { Must be at least 10 characters }
+          </p-message>
+          }
+
+          <small class="text-color-secondary mt-1">
+            Generate at id.atlassian.com/manage/api-tokens
+          </small>
+        </div>
+
+        <!-- GPT Token -->
+        <div class="flex flex-column w-full">
+          <p-floatlabel variant="on" class="w-full">
+            <input
+              pInputText
+              id="gpt_token"
+              formControlName="gptToken"
+              type="password"
+              class="w-full"
+              autocomplete="off"
+              [invalid]="(formControls.gptToken.touched) && (formControls.gptToken.errors?.['required'] || formControls.gptToken.errors?.['minlength'])"
+            />
+            <label for="gpt_token">GPT API Key</label>
+          </p-floatlabel>
+
+          @if (formControls.gptToken.touched && formControls.gptToken.invalid) {
+          <p-message severity="error" size="small" variant="simple">
+            @if (formControls.gptToken.errors?.['required']) { Required } @if
+            (formControls.gptToken.errors?.['minlength']) { Must be at least 10 characters }
+          </p-message>
+          }
+
+          <small class="text-color-secondary mt-1">Used for task generation</small>
+        </div>
+
+        <p class="m-0">And your <b>Encryption Passphrase</b></p>
+
+        <!-- Passphrase -->
+        <div class="flex flex-column w-full">
+          <p-floatlabel variant="on" class="w-full">
+            <input
+              pInputText
+              id="passphrase_token"
+              formControlName="passphrase"
+              type="password"
+              class="w-full"
+              autocomplete="off"
+              [invalid]="(formControls.passphrase.touched) && (formControls.passphrase.errors?.['required'] || formControls.passphrase.errors?.['minlength'])"
+            />
+            <label for="passphrase_token">Encryption Passphrase</label>
+          </p-floatlabel>
+
+          @if (formControls.passphrase.touched && formControls.passphrase.invalid) {
+          <p-message severity="error" size="small" variant="simple">
+            @if (formControls.passphrase.errors?.['required']) { Required } @if
+            (formControls.passphrase.errors?.['minlength']) { Must be at least 6 characters }
+          </p-message>
+          }
+
+          <small class="text-color-secondary mt-1"> Used to encrypt the access keys </small>
+        </div>
+      </form>
+
+      <ng-template pTemplate="footer">
+        <div class="text-center">
+          <p-button
+            [disabled]="authenticationForm.invalid || isEncrypting()"
+            label="Save & Encrypt"
+            styleClass="w-full"
+            [loading]="isEncrypting()"
+            (onClick)="submitForm()"
+          />
+        </div>
+      </ng-template>
+    </p-card>
+  </div>
+</div>
